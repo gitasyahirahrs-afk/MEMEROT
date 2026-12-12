@@ -1,0 +1,617 @@
+:root {
+    --green: #b7ff35;
+    --green2: #d5ff91;
+    --red: #ed1c24;
+    --red2: #ff454b;
+    --ink: #111;
+    --paper: #fffdf5;
+    --muted: #777;
+    --line: #171717
+}
+
+* {
+    box-sizing: border-box
+}
+
+html {
+    scroll-behavior: smooth
+}
+
+body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'VT323', monospace;
+    font-size: 22px
+}
+
+button,
+input,
+textarea,
+select {
+    font: inherit
+}
+
+button {
+    cursor: pointer
+}
+
+.topbar {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: var(--green);
+    border-bottom: 4px solid var(--ink);
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding: 12px 4%;
+    min-height: 76px
+}
+
+.logo {
+    font: 24px 'Press Start 2P';
+    color: var(--red);
+    text-shadow: 2px 2px var(--ink);
+    white-space: nowrap;
+    cursor: pointer
+}
+
+.searchbox {
+    display: flex;
+    flex: 1;
+    max-width: 650px;
+    background: white;
+    border: 3px solid var(--ink);
+    box-shadow: 4px 4px 0 var(--ink);
+    border-radius: 3px;
+    overflow: hidden
+}
+
+.searchbox input {
+    border: 0;
+    outline: 0;
+    padding: 8px 13px;
+    width: 100%;
+    font-size: 22px;
+    background: transparent
+}
+
+.searchbox button {
+    border: 0;
+    border-left: 3px solid var(--ink);
+    background: var(--red);
+    color: white;
+    padding: 5px 14px
+}
+
+.nav {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-left: auto
+}
+
+.nav button,
+.pixel-btn {
+    border: 3px solid var(--ink);
+    background: white;
+    padding: 7px 12px;
+    box-shadow: 3px 3px 0 var(--ink);
+    font-weight: bold
+}
+
+.nav button:hover,
+.pixel-btn:hover {
+    transform: translate(-1px, -1px);
+    box-shadow: 5px 5px 0 var(--ink)
+}
+
+.nav button.active,
+.pixel-btn.primary {
+    background: var(--red);
+    color: white
+}
+
+.avatar {
+    width: 42px;
+    height: 42px;
+    border: 3px solid var(--ink);
+    background: var(--red);
+    color: white;
+    display: grid;
+    place-items: center;
+    font-weight: bold;
+    box-shadow: 3px 3px 0 var(--ink);
+    cursor: pointer
+}
+
+main {
+    max-width: 1450px;
+    margin: auto;
+    padding: 24px 4% 70px
+}
+
+.hero {
+    background: var(--green);
+    border: 4px solid var(--ink);
+    box-shadow: 7px 7px 0 var(--ink);
+    padding: 22px;
+    display: grid;
+    grid-template-columns: 1.15fr .85fr;
+    gap: 20px;
+    align-items: center;
+    position: relative;
+    overflow: hidden
+}
+
+.eyebrow {
+    color: var(--red);
+    font-weight: bold;
+    letter-spacing: 2px
+}
+
+h1,
+h2,
+h3 {
+    margin: 0
+}
+
+h1 {
+    font: clamp(25px, 4vw, 43px) 'Press Start 2P';
+    line-height: 1.5;
+    color: var(--red);
+    text-shadow: 3px 3px var(--ink)
+}
+
+.hero p {
+    font-size: 25px;
+    margin: 10px 0 18px;
+    max-width: 560px
+}
+
+.hero-art {
+    min-height: 185px;
+    border: 3px solid var(--ink);
+    background: var(--paper);
+    display: grid;
+    place-items: center;
+    position: relative;
+    overflow: hidden
+}
+
+.pixel-dino {
+    font-size: 100px;
+    filter: drop-shadow(5px 5px 0 var(--red));
+    image-rendering: pixelated
+}
+
+.hero-art:after {
+    content: "✦  ✚  ✦";
+    position: absolute;
+    right: 12px;
+    top: 10px;
+    color: var(--red);
+    font-size: 36px
+}
+
+.section-head {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    gap: 12px;
+    margin: 34px 0 14px
+}
+
+.section-head h2 {
+    font: 18px 'Press Start 2P';
+    color: var(--red);
+    line-height: 1.6
+}
+
+.section-head p {
+    margin: 0;
+    color: var(--muted)
+}
+
+.daily {
+    display: grid;
+    grid-template-columns: 190px 1fr auto;
+    gap: 18px;
+    align-items: center;
+    border: 4px solid var(--ink);
+    background: #fff;
+    padding: 14px;
+    box-shadow: 5px 5px 0 var(--red)
+}
+
+.daily-art {
+    height: 140px;
+    background: var(--red);
+    display: grid;
+    place-items: center;
+    border: 3px solid var(--ink);
+    font-size: 70px
+}
+
+.daily h3 {
+    font: 13px 'Press Start 2P';
+    line-height: 1.8
+}
+
+.daily p {
+    margin: 6px 0
+}
+
+.tabs {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin: 16px 0 20px
+}
+
+.tabs button {
+    border: 3px solid var(--ink);
+    background: white;
+    padding: 7px 16px;
+    box-shadow: 3px 3px 0 var(--ink)
+}
+
+.tabs button.active {
+    background: var(--green);
+    box-shadow: 3px 3px 0 var(--red)
+}
+
+.feed {
+    columns: 5 190px;
+    column-gap: 16px
+}
+
+.meme-card {
+    break-inside: avoid;
+    margin: 0 0 17px;
+    border: 3px solid var(--ink);
+    background: white;
+    box-shadow: 4px 4px 0 var(--ink);
+    overflow: hidden
+}
+
+.media {
+    width: 100%;
+    display: block;
+    max-height: 420px;
+    object-fit: cover;
+    background: #eee
+}
+
+.fake-media {
+    min-height: 165px;
+    display: grid;
+    place-items: center;
+    text-align: center;
+    padding: 18px;
+    font-size: 32px;
+    font-weight: bold;
+    line-height: 1.15
+}
+
+.fake-media small {
+    font-size: 18px;
+    display: block
+}
+
+.card-info {
+    padding: 9px 10px
+}
+
+.card-title {
+    font-weight: bold;
+    font-size: 23px;
+    line-height: 1.05
+}
+
+.card-meta {
+    color: var(--muted);
+    font-size: 18px;
+    margin-top: 3px
+}
+
+.card-actions {
+    display: flex;
+    gap: 6px;
+    margin-top: 8px
+}
+
+.card-actions button {
+    flex: 1;
+    background: white;
+    border: 2px solid var(--ink);
+    padding: 4px 5px;
+    font-size: 18px
+}
+
+.card-actions button:hover,
+.card-actions button.on {
+    background: var(--green)
+}
+
+.type-tag {
+    display: inline-block;
+    background: var(--red);
+    color: white;
+    padding: 1px 6px;
+    font-size: 16px;
+    margin-bottom: 5px
+}
+
+.empty {
+    border: 3px dashed var(--ink);
+    padding: 35px;
+    text-align: center;
+    background: var(--green2)
+}
+
+.view {
+    display: none
+}
+
+.view.active {
+    display: block
+}
+
+.page-title {
+    font: 20px 'Press Start 2P';
+    color: var(--red);
+    line-height: 1.6;
+    margin: 12px 0 20px
+}
+
+.panel {
+    border: 3px solid var(--ink);
+    background: white;
+    padding: 20px;
+    box-shadow: 5px 5px 0 var(--ink);
+    margin-bottom: 20px
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px
+}
+
+.field {
+    display: flex;
+    flex-direction: column;
+    gap: 5px
+}
+
+.field.full {
+    grid-column: 1/-1
+}
+
+.field label {
+    font-weight: bold
+}
+
+.field input,
+.field textarea,
+.field select {
+    border: 3px solid var(--ink);
+    padding: 9px;
+    background: #fff;
+    font-size: 21px;
+    width: 100%
+}
+
+.field textarea {
+    min-height: 90px;
+    resize: vertical
+}
+
+.dropzone {
+    border: 3px dashed var(--red);
+    background: #fff8e8;
+    padding: 22px;
+    text-align: center
+}
+
+.dropzone input {
+    max-width: 100%
+}
+
+.preview {
+    max-width: 100%;
+    max-height: 260px;
+    display: block;
+    margin: 12px auto
+}
+
+.profile-head {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    background: var(--green);
+    border: 3px solid var(--ink);
+    padding: 20px
+}
+
+.big-avatar {
+    width: 90px;
+    height: 90px;
+    display: grid;
+    place-items: center;
+    background: var(--red);
+    color: white;
+    border: 4px solid var(--ink);
+    font-size: 45px
+}
+
+.stats {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin-top: 12px
+}
+
+.stat {
+    background: white;
+    border: 2px solid var(--ink);
+    padding: 7px 12px
+}
+
+.folder-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: 12px
+}
+
+.folder {
+    border: 3px solid var(--ink);
+    background: var(--green2);
+    padding: 18px;
+    box-shadow: 4px 4px 0 var(--ink);
+    cursor: pointer
+}
+
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: #0009;
+    z-index: 50;
+    align-items: center;
+    justify-content: center;
+    padding: 18px
+}
+
+.modal.open {
+    display: flex
+}
+
+.modal-box {
+    background: var(--paper);
+    border: 4px solid var(--ink);
+    box-shadow: 8px 8px 0 var(--red);
+    width: min(620px, 100%);
+    max-height: 90vh;
+    overflow: auto;
+    padding: 20px;
+    position: relative
+}
+
+.modal-close {
+    float: right;
+    border: 2px solid var(--ink);
+    background: var(--red);
+    color: white;
+    padding: 2px 9px
+}
+
+.toast {
+    position: fixed;
+    bottom: 18px;
+    right: 18px;
+    background: var(--ink);
+    color: var(--green);
+    padding: 10px 16px;
+    border: 3px solid var(--green);
+    z-index: 80;
+    display: none
+}
+
+footer {
+    text-align: center;
+    padding: 30px;
+    color: var(--muted);
+    font-size: 18px
+}
+
+@media(max-width:900px) {
+    .topbar {
+        flex-wrap: wrap
+    }
+
+    .nav {
+        order: 3;
+        width: 100%;
+        justify-content: center
+    }
+
+    .hero {
+        grid-template-columns: 1fr
+    }
+
+    .feed {
+        columns: 3 160px
+    }
+}
+
+@media(max-width:560px) {
+    .logo {
+        font-size: 17px
+    }
+
+    .searchbox {
+        order: 2;
+        flex-basis: 100%;
+        max-width: none
+    }
+
+    .nav {
+        overflow-x: auto;
+        justify-content: flex-start
+    }
+
+    .nav button {
+        white-space: nowrap
+    }
+
+    .daily {
+        grid-template-columns: 100px 1fr
+    }
+
+    .daily-art {
+        height: 105px
+    }
+
+    .daily .pixel-btn {
+        grid-column: 1/-1
+    }
+
+    .feed {
+        columns: 2 130px
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr
+    }
+
+    .field.full {
+        grid-column: auto
+    }
+}
+/* Uploaded media and profile picture display */
+.big-avatar, .avatar { overflow:hidden; }
+.big-avatar img, .avatar img { width:100%; height:100%; object-fit:cover; display:block; }
+.profile-preview { width:110px; height:110px; object-fit:cover; border:3px solid var(--ink); }
+.media { max-width:100%; }
+audio.media { padding:12px; }
+
+/* Pinterest-like post detail and recommendation layout */
+.detail-page{padding-top:24px}.detail-card{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(260px,.8fr);gap:24px;background:var(--paper);border:3px solid var(--ink);padding:20px;margin:22px 0 34px;box-shadow:8px 8px 0 var(--ink)}.detail-media{min-width:0;display:flex;align-items:center;justify-content:center;background:#f4f0e8;border:2px solid var(--ink);min-height:260px;padding:12px}.detail-media .media{max-height:75vh;width:100%;object-fit:contain}.detail-media .fake-media{width:100%;min-height:260px;display:flex;align-items:center;justify-content:center;flex-direction:column}.detail-copy{padding:8px}.detail-copy h2{font:18px 'Press Start 2P';line-height:1.8;overflow-wrap:anywhere}.detail-description{white-space:pre-wrap;line-height:1.7;font-size:20px}.detail-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}.pixel-btn.danger{background:#ff7777;color:#171717}.card-media-click,.daily-art,.daily-copy{cursor:pointer}.card-title{cursor:pointer}.card-title:hover{text-decoration:underline}.highlight-media{width:100%;cursor:pointer}.highlight-media .media,.highlight-media .fake-media{width:100%;max-height:220px;object-fit:cover}#heroRandom{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px}#heroRandom>span{font-size:16px;text-align:center}.daily-art{overflow:hidden}.daily-art .media,.daily-art .fake-media{width:100%;height:150px;object-fit:cover}.audio-media{padding:20px;box-sizing:border-box}
+@media(max-width:700px){.detail-card{grid-template-columns:1fr;padding:12px}.detail-media{min-height:180px}.detail-copy h2{font-size:13px}}
+
+/* Compact post detail: hide the home footer and remove blank space above media */
+main:has(#detail.active) { padding-top: 0; padding-bottom: 24px; }
+.detail-page { padding-top: 0 !important; margin-top: 0 !important; }
+.detail-card { margin-top: 0 !important; }
+.detail-page > .section-head { margin-top: 22px; }
+
+/* Back navigation buttons */
+.page-back { margin: 0 0 16px; display: inline-block; }
+.detail-back { margin: 0 0 12px; }
+
+/* Download and share controls */
+.card-actions button, .detail-actions button { cursor:pointer; }
+.card-actions button:hover, .detail-actions button:hover { filter:brightness(.94); transform:translateY(-1px); }

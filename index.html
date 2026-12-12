@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MEMEROT — Your Meme Playground</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <header class="topbar">
+    <div class="logo" onclick="showView('home')">MEMEROT</div>
+    <div class="searchbox"><input id="searchInput" placeholder="Search memes, moods, sounds..."
+        oninput="renderFeed()"><button onclick="renderFeed()">⌕</button></div>
+    <nav class="nav">
+      <button class="active" data-view="home" onclick="showView('home')">HOME</button>
+      <button data-view="post" onclick="showView('post')">＋ POST</button>
+      <button data-view="saved" onclick="showView('saved')">SAVED</button>
+      <button data-view="profile" onclick="showView('profile')">PROFILE</button>
+    </nav>
+    <div class="avatar" onclick="showView('profile')" title="Your profile" id="topAvatar">M</div>
+  </header>
+  <main>
+    <section class="view active" id="home">
+      <div class="hero">
+        <div>
+          <div class="eyebrow">WELCOME TO YOUR MEME PLAYGROUND</div>
+          <h1>SCROLL.<br>LAUGH.<br>SHARE.</h1>
+          <p>Find your next reaction, video moment, or sound bite. A whole universe of memes in one place.</p><button
+            class="pixel-btn primary"
+            onclick="document.getElementById('feedStart').scrollIntoView({behavior:'smooth'})">EXPLORE MEMES ↓</button>
+        </div>
+        <div class="hero-art">
+          <div class="pixel-dino" id="heroRandom">MEME OF THE MOMENT</div>
+        </div>
+      </div>
+      <div class="section-head">
+        <h2>★ MEME OF THE DAY</h2>
+        <p>A little laugh for today.</p>
+      </div>
+      <div class="daily" id="dailyMeme"></div>
+      <div class="section-head" id="feedStart">
+        <h2>THE MEME FEED</h2>
+        <p>Discover something good.</p>
+      </div>
+      <div class="tabs">
+        <button class="active" data-filter="all" onclick="setFilter('all',this)">ALL MEMES</button>
+        <button data-filter="image" onclick="setFilter('image',this)">▧ IMAGE</button>
+        <button data-filter="video" onclick="setFilter('video',this)">▶ VIDEO</button>
+        <button data-filter="sound" onclick="setFilter('sound',this)">♫ SOUND</button>
+      </div>
+      <div class="feed" id="feed"></div>
+      <footer>MEMEROT © 2026 · MADE FOR MEME LOVERS <br>PRESS START TO KEEP SCROLLING ▣</footer>
+    </section>
+    <section class="view" id="post">
+      <button class="pixel-btn page-back" onclick="goBack()">← GO BACK</button>
+      <h2 class="page-title">＋ CREATE A POST</h2>
+      <div class="panel">
+        <p>Upload your own meme and add it to the Memerot feed.</p>
+        <form id="uploadForm">
+          <div class="form-grid">
+            <div class="field"><label for="postTitle">MEME TITLE</label><input id="postTitle" required maxlength="90"
+                placeholder="Give your meme a name"></div>
+            <div class="field"><label for="postType">CONTENT TYPE</label><select id="postType">
+                <option value="image">IMAGE MEME</option>
+                <option value="video">VIDEO MEME</option>
+                <option value="sound">SOUND MEME</option>
+              </select></div>
+            <div class="field full"><label for="postCaption">CAPTION / DESCRIPTION</label><textarea id="postCaption"
+                placeholder="What's the context? Add a funny caption..."></textarea></div>
+            <div class="field full"><label>CHOOSE YOUR FILE</label>
+              <div class="dropzone">▧ &nbsp; DROP YOUR MEME HERE OR BROWSE<br><input id="mediaFile" type="file"
+                  accept="image/*,video/*,audio/*" required>
+                <div id="filePreview"></div><small>Images, videos, and audio files are supported.</small>
+              </div>
+            </div>
+            <div class="field"><label for="postTags">TAGS</label><input id="postTags"
+                placeholder="funny, reaction, relatable"></div>
+            <div class="field"><label for="postAuthor">CREATOR NAME</label><input id="postAuthor"
+                placeholder="Your display name"></div>
+          </div>
+          <p><button class="pixel-btn primary" type="submit">UPLOAD MEME ↗</button></p>
+        </form>
+      </div>
+    </section>
+    <section class="view" id="saved">
+      <button class="pixel-btn page-back" onclick="goBack()">← GO BACK</button>
+      <h2 class="page-title">♡ YOUR SAVED MEMES</h2>
+      <p>Your favorite finds, collected in one place.</p>
+      <div class="tabs"><button class="active" onclick="showSaved('all',this)">ALL SAVED</button><button
+          onclick="showSaved('image',this)">IMAGES</button><button
+          onclick="showSaved('video',this)">VIDEOS</button><button onclick="showSaved('sound',this)">SOUNDS</button>
+      </div>
+      <div class="feed" id="savedFeed"></div>
+    </section>
+    <section class="view" id="profile">
+      <button class="pixel-btn page-back" onclick="goBack()">← GO BACK</button>
+      <h2 class="page-title">▣ PLAYER PROFILE</h2>
+      <div class="profile-head">
+        <div class="big-avatar" id="profileAvatar">M</div>
+        <div>
+          <h2 id="profileName">MEME EXPLORER</h2>
+          <p id="profileBio">Collector of internet humor.</p>
+          <div class="stats">
+            <div class="stat"><b id="postCount">0</b> POSTS</div>
+            <div class="stat"><b id="savedCount">0</b> SAVED</div>
+            <div class="stat"><b id="likeCount">0</b> LIKES</div>
+          </div>
+        </div>
+      </div>
+      <div class="panel" style="margin-top:20px">
+        <h3>EDIT YOUR PROFILE</h3>
+        <div class="form-grid" style="margin-top:12px">
+          <div class="field full"><label for="profilePictureFile">PROFILE PICTURE</label><input id="profilePictureFile" type="file" accept="image/*"><div id="profilePicturePreview"></div><small>Your picture is saved in this browser with your profile.</small></div>
+          <div class="field"><label>DISPLAY NAME</label><input id="editName" maxlength="30" placeholder="Your name">
+          </div>
+          <div class="field"><label>PROFILE BIO</label><input id="editBio" maxlength="100"
+              placeholder="A little about you"></div>
+        </div>
+        <p><button class="pixel-btn primary" onclick="saveProfile()">SAVE PROFILE</button></p>
+      </div>
+      <h3 class="page-title" style="font-size:14px">YOUR UPLOADS</h3>
+      <div class="feed" id="myFeed"></div>
+    </section>
+    <section class="view detail-page" id="detail">
+      <button class="pixel-btn page-back detail-back" onclick="backFromDetail()">← GO BACK</button>
+      <div id="detailContent"></div>
+      <div class="section-head"><h2>MORE LIKE THIS</h2></div>
+      <div class="feed" id="recommendFeed"></div>
+    </section>
+  </main>
+  <div class="toast" id="toast"></div>
+  <script src="script.js"></script>
+</body>
+
+</html>
